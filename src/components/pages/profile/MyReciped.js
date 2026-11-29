@@ -37,7 +37,8 @@ const MyReciped = ({ myRecipe, onAction }) => {
               actions={[
                 <MdEditDocument
                   key="edit"
-                  onClick={() => onAction.edit(item.id_recipe)}
+                  // onClick={() => onAction.edit(item.id_recipe)}
+                  onClick={() => onAction.go(`/updateRecipe/${item.id_recipe}`)}
                 />,
                 <BiDetail
                   key="detail"

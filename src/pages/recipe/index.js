@@ -25,7 +25,6 @@ const Recipe = () => {
   const navigate = useNavigate();
   // hooks
   const { formik, progress, loading, id } = useRecipe();
-
   // useState
   const [preview, setPreview] = useState(formik.values.recipeCover || null);
   const [previewVideo, setPreviewVideo] = useState(null);
@@ -67,6 +66,14 @@ const Recipe = () => {
 
   const onAddVideo = () => {
     formik.setFieldValue("recipeVideos", [...formik.values.recipeVideos, null]);
+  };
+
+  const onCancel = () => {
+    if (!id) {
+      navigate("/home");
+    } else {
+      navigate("/profile");
+    }
   };
 
   // useEffect
@@ -231,7 +238,7 @@ const Recipe = () => {
             variant="filled"
             color="default"
             className="button"
-            onClick={() => navigate("/home")}
+            onClick={onCancel}
           >
             Cancel
           </Button>

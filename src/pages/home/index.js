@@ -45,7 +45,15 @@ const Home = () => {
                           src={item.user_photo}
                           className="avatar"
                           size={52}
-                        />
+                          style={{ fontSize: 20 }}
+                        >
+                          {item.user_name
+                            ?.split(" ")
+                            .filter(Boolean)
+                            .slice(0, 2)
+                            .map((word) => word.charAt(0).toUpperCase())
+                            .join("")}
+                        </Avatar>
                       }
                       title={item.user_name}
                       description="Dessert · Easy · 45 minutes"
@@ -61,7 +69,10 @@ const Home = () => {
             }
             actions={[
               <GrLike key="liked" />,
-              <BiDetail key="detail" />,
+              <BiDetail
+                key="detail"
+                onClick={() => navigate(`/detail/${item.id_recipe}`)}
+              />,
               <FaRegBookmark key="saved" />,
             ]}
           >

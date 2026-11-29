@@ -32,10 +32,10 @@ const useRecipe = () => {
   const formik = useFormik({
     enableReinitialize: true,
     initialValues: {
-      title: id ? detailRecipe.title_recipe : "",
-      ingredients: id ? detailRecipe.ingredients : "",
-      recipeCover: id ? detailRecipe.photo : null,
-      recipeVideos: id ? detailRecipe.videos : [null],
+      title: detailRecipe?.title_recipe ?? "",
+      ingredients: detailRecipe?.ingredients ?? "",
+      recipeCover: detailRecipe?.photo ?? null,
+      recipeVideos: detailRecipe?.videos ?? [null],
     },
     validationSchema: addRecipeSchema,
     onSubmit: async (values) => {
@@ -101,7 +101,7 @@ const useRecipe = () => {
     setConfirmDelete(false);
   };
 
-  const onDeleteRecipe = async (id) => {
+  const onDeleteRecipe = async () => {
     try {
       setLoading(true);
       await deleteRecipe(deletedData.id);
@@ -127,8 +127,13 @@ const useRecipe = () => {
   useEffect(() => {
     dispatch(getMyRecipeThunk(params));
     dispatch(getAllRecipeThunk(params));
-    dispatch(getDetailRecipeThunk(id));
-  }, [dispatch, params, id]);
+  }, [dispatch, params]);
+
+  useEffect(() => {
+    if (id) {
+      dispatch(getDetailRecipeThunk(id));
+    }
+  }, [dispatch, id]);
 
   return {
     formik,

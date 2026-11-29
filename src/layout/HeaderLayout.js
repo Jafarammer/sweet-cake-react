@@ -3,7 +3,8 @@ import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { Avatar, Dropdown, Layout, Space, Typography } from "antd";
 import { FaUserAlt } from "react-icons/fa";
-import { IoIosArrowDown, IoIosLogOut } from "react-icons/io";
+import { IoIosArrowDown } from "react-icons/io";
+import { IoLogOut } from "react-icons/io5";
 import ModalConfirm from "../components/common/ModalConfirm";
 import useLogout from "../hooks/useLogout";
 import "./styles/header.scss";
@@ -47,7 +48,7 @@ const HeaderLayout = () => {
     {
       key: "profile",
       label: "Profile",
-      icon: <FaUserAlt />,
+      icon: <FaUserAlt size={16} />,
     },
     {
       type: "divider",
@@ -55,7 +56,7 @@ const HeaderLayout = () => {
     {
       key: "logout",
       label: "Logout",
-      icon: <IoIosLogOut />,
+      icon: <IoLogOut size={16} />,
     },
   ];
 
@@ -81,7 +82,18 @@ const HeaderLayout = () => {
           <Text strong className="username">
             {currentUser.name}
           </Text>
-          <Avatar src={currentUser.photoProfile} size={40} />
+          <Avatar
+            src={currentUser.photoProfile}
+            style={{ fontSize: 20 }}
+            size={40}
+          >
+            {currentUser?.name
+              ?.split(" ")
+              .filter(Boolean)
+              .slice(0, 2)
+              .map((word) => word.charAt(0).toUpperCase())
+              .join("")}
+          </Avatar>
         </Space>
       </Dropdown>
       {/* modal */}

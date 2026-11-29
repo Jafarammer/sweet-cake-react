@@ -24,8 +24,6 @@ function DetailRecipe() {
 
   const { detailRecipe } = useRecipe();
 
-  console.log("this", detailRecipe);
-
   const navigate = useNavigate();
   const params = useParams();
   const [dataRecipe, setDataRecipe] = useState([]);
