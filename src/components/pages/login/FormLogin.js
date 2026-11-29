@@ -1,7 +1,7 @@
 import React from "react";
 import { Form, Input, Button } from "antd";
 
-const FromLogin = ({ formik }) => {
+const FormLogin = ({ formik }) => {
   return (
     <Form layout="vertical" size="large">
       <Form.Item
@@ -50,4 +50,4 @@ const FromLogin = ({ formik }) => {
   );
 };
 
-export default FromLogin;
+export default FormLogin;

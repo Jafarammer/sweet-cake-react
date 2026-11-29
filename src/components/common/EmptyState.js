@@ -1,6 +1,6 @@
 import React from "react";
 import { Button, Typography } from "antd";
-import { ReactComponent as EmptyImage } from "../../images/no_data.svg";
+import { ReactComponent as EmptyImage } from "../../assets/images/no_data.svg";
 import "./styles/empty_state.scss";
 
 const { Title, Text } = Typography;

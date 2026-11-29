@@ -2,9 +2,12 @@ import { useFormik } from "formik";
 import { useNavigate } from "react-router-dom";
 import { registerSchema } from "../validations/authSchema";
 import { registerUser } from "../service/authService";
+import useMessage from "./useMessage";
 
 const useRegister = () => {
   const navigate = useNavigate();
+
+  const notify = useMessage();
 
   const formik = useFormik({
     initialValues: {
@@ -26,8 +29,9 @@ const useRegister = () => {
         };
         await registerUser(payload);
         navigate("/login");
+        notify("Register successfully", "success");
       } catch (error) {
-        console.log(error);
+        notify("Failed to register", "error");
       }
     },
   });

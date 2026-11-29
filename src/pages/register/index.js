@@ -1,8 +1,8 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { Row, Col, Typography } from "antd";
-import ImageBg from "../../images/register.png";
-import FormRegister from "../../components/FormRegister";
+import ImageBg from "../../assets/images/register.png";
+import FormRegister from "../../components/pages/register/FormRegister";
 import useRegister from "../../hooks/useRegister";
 import "./styles.scss";
 

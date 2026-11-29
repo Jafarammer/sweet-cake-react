@@ -1,8 +1,8 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { Row, Col, Typography } from "antd";
-import ImageBg from "../../images/login.png";
-import FromLogin from "../../components/FromLogin";
+import ImageBg from "../../assets/images/login.png";
+import FormLogin from "../../components/pages/login/FormLogin";
 import useLogin from "../../hooks/useLogin";
 import "./styles.scss";
 
@@ -23,7 +23,7 @@ const Login = () => {
               Log in into your account
             </Text>
 
-            <FromLogin formik={login.formik} />
+            <FormLogin formik={login.formik} />
 
             <div className="content-link">
               <Text type="secondary" className="text">

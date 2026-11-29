@@ -15,7 +15,7 @@ import {
 import { FaTrash } from "react-icons/fa";
 import { MdOutlineFileUpload } from "react-icons/md";
 import useRecipe from "../../hooks/useRecipe";
-import VideoPreview from "../../components/VideoPreview";
+import VideoPreview from "../../components/pages/recipe/VideoPreview";
 import "./styles.scss";
 
 const { TextArea } = Input;
