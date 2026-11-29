@@ -4,6 +4,7 @@ import { Typography, Input, Button, Flex, Card, List, Avatar } from "antd";
 import { FaRegBookmark } from "react-icons/fa";
 import { GrLike } from "react-icons/gr";
 import { BiDetail } from "react-icons/bi";
+import { IoSearch } from "react-icons/io5";
 import useProfile from "../../hooks/useProfile";
 import useRecipe from "../../hooks/useRecipe";
 import "./styles.scss";
@@ -14,13 +15,18 @@ const { Meta } = Card;
 const Home = () => {
   const navigate = useNavigate();
   const { currentUser } = useProfile();
-  const { myRecipe, allRecipe } = useRecipe();
+  const { myRecipe, allRecipe, onSearch } = useRecipe();
 
   return (
     <div className="home-page">
       <Title level={3}> Hi, {currentUser.name}</Title>
       <Flex align="center" justify="flex-end" gap={12}>
-        <Input placeholder="Search..." className="input" />
+        <Input
+          prefix={<IoSearch />}
+          placeholder="Search..."
+          className="input"
+          onChange={(event) => onSearch(event.target.value)}
+        />
         <Button
           variant="solid"
           color="primary"

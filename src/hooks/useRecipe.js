@@ -25,7 +25,7 @@ const useRecipe = () => {
 
   const [progress, setProgress] = useState(0);
   const [loading, setLoading] = useState(false);
-  const [params, setParams] = useState({ page: 1, limit: 10 });
+  const [params, setParams] = useState({ page: 1, limit: 10, search: "" });
   const [deletedData, setDeletedData] = useState({ id: 0, title: "" });
   const [confirmDelete, setConfirmDelete] = useState(false);
 
@@ -115,6 +115,14 @@ const useRecipe = () => {
     }
   };
 
+  const onSearch = (value) => {
+    setParams((prev) => ({
+      ...prev,
+      page: 1,
+      search: value.trim(),
+    }));
+  };
+
   const onDetailEdit = async (id) => {
     try {
       await dispatch(getDetailRecipeThunk(id));
@@ -149,6 +157,7 @@ const useRecipe = () => {
     deletedData,
     onDetailEdit,
     id,
+    onSearch,
   };
 };
 
