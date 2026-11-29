@@ -7,6 +7,7 @@ import { addRecipe, updateRecipe } from "../service/recipeService";
 import {
   getDetailRecipeThunk,
   getMyRecipeThunk,
+  getAllRecipeThunk,
 } from "../store/thunk/recipeThunk";
 import { deleteRecipe } from "../service/recipeService";
 import useMessage from "./useMessage";
@@ -16,7 +17,9 @@ const useRecipe = () => {
   const { id } = useParams();
 
   const dispatch = useDispatch();
-  const { detailRecipe, myRecipe } = useSelector((state) => state.recipe);
+  const { detailRecipe, myRecipe, allRecipe } = useSelector(
+    (state) => state.recipe,
+  );
 
   const notify = useMessage();
 
@@ -123,6 +126,7 @@ const useRecipe = () => {
 
   useEffect(() => {
     dispatch(getMyRecipeThunk(params));
+    dispatch(getAllRecipeThunk(params));
     dispatch(getDetailRecipeThunk(id));
   }, [dispatch, params, id]);
 
@@ -132,6 +136,7 @@ const useRecipe = () => {
     progress,
     loading,
     myRecipe,
+    allRecipe,
     onDeleteRecipe,
     confirmDelete,
     openConfirmDelete,

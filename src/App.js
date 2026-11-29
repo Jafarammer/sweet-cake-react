@@ -19,7 +19,7 @@ import { ProfileContext } from "./context";
 // import "./App.scss";
 import GlobalMessage from "./components/common/GlobalMessage";
 // Pages
-import Home from "./pages/Home";
+import Home from "./pages/home/index.js";
 import Profile from "./pages/profile/index";
 import Login from "./pages/login";
 import Register from "./pages/register";

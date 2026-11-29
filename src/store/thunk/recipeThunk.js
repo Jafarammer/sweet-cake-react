@@ -15,12 +15,18 @@ import {
   getMyRecipe,
 } from "../../service/recipeService";
 
-export const getAllRecipeThunk = () => {
+export const getAllRecipeThunk = (params) => {
   return async (dispatch) => {
     try {
       dispatch({ type: GET_ALL_RECIPE_REQUEST });
-      const response = await getAllRecipe();
-      dispatch({ type: GET_ALL_RECIPE_SUCCESS, payload: response.data });
+      const response = await getAllRecipe(params);
+
+      const result = {
+        data: response.data,
+        metaDta: response.metaData,
+      };
+
+      dispatch({ type: GET_ALL_RECIPE_SUCCESS, payload: result });
     } catch (error) {
       dispatch({
         type: GET_ALL_RECIPE_FAILED,

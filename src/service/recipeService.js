@@ -19,11 +19,6 @@ export const updateRecipe = async (id, payload) => {
   return res.data;
 };
 
-export const getAllRecipe = async () => {
-  const res = await api.get("/recipe/all");
-  return res.data;
-};
-
 export const getDetailRecipe = async (id) => {
   const res = await api.get(`/recipe/detail/${id}`);
   return res.data;
@@ -36,6 +31,12 @@ export const getMyRecipe = async (params) => {
 
 export const deleteRecipe = async (id) => {
   const res = await api.delete(`/recipe/delete/${id}`);
+
+  return res.data;
+};
+
+export const getAllRecipe = async (params) => {
+  const res = await api.get("/recipe", { params: params });
 
   return res.data;
 };
