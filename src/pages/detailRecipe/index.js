@@ -53,7 +53,7 @@ const DetailRecipe = () => {
                     </Avatar>
                   }
                   title={detailRecipe?.user.name}
-                  description="Dessert · Easy · 45 minutes"
+                  description={detailRecipe?.description}
                 />
               </List.Item>
             </List>

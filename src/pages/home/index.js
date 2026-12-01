@@ -37,59 +37,66 @@ const Home = () => {
       </Flex>
 
       <div className="content">
-        {allRecipe.data?.map((item, index) => (
-          <Card
-            key={item.index}
-            className="card"
-            cover={
-              <div className="card-cover">
-                <List itemLayout="horizontal" className="list">
-                  <List.Item>
-                    <List.Item.Meta
-                      avatar={
-                        <Avatar
-                          src={item.user_photo}
-                          className="avatar"
-                          size={52}
-                          style={{ fontSize: 20 }}
-                        >
-                          {item.user_name
-                            ?.split(" ")
-                            .filter(Boolean)
-                            .slice(0, 2)
-                            .map((word) => word.charAt(0).toUpperCase())
-                            .join("")}
-                        </Avatar>
-                      }
-                      title={item.user_name}
-                      description="Dessert · Easy · 45 minutes"
-                    />
-                  </List.Item>
-                </List>
-                <img
-                  draggable={false}
-                  alt={item.title_recipe}
-                  src={item.photo}
-                />
-              </div>
-            }
-            actions={[
-              <GrLike key="liked" />,
-              <BiDetail
-                key="detail"
-                onClick={() => navigate(`/detail/${item.id_recipe}`)}
-              />,
-              <FaRegBookmark key="saved" />,
-            ]}
-          >
-            <Flex align="center" justify="space-between">
-              <Meta title={item.title_recipe} />
-              <Text strong type="secondary" className="text">
-                120 Liked
-              </Text>
-            </Flex>
-          </Card>
-        ))}
+        {allRecipe.data?.map((item, index) => {
+          const descLong = item.description.length > 65;
+          return (
+            <Card
+              key={item.index}
+              className="card"
+              cover={
+                <div className="card-cover">
+                  <List itemLayout="horizontal" className="list">
+                    <List.Item>
+                      <List.Item.Meta
+                        avatar={
+                          <Avatar
+                            src={item.user_photo}
+                            className="avatar"
+                            size={48}
+                            style={{ fontSize: 20 }}
+                          >
+                            {item.user_name
+                              ?.split(" ")
+                              .filter(Boolean)
+                              .slice(0, 2)
+                              .map((word) => word.charAt(0).toUpperCase())
+                              .join("")}
+                          </Avatar>
+                        }
+                        title={item.user_name}
+                        description={
+                          descLong
+                            ? item?.description.slice(0, 65) + "..."
+                            : item.description
+                        }
+                      />
+                    </List.Item>
+                  </List>
+                  <img
+                    draggable={false}
+                    alt={item.title_recipe}
+                    src={item.photo}
+                  />
+                </div>
+              }
+              actions={[
+                <GrLike key="liked" />,
+                <BiDetail
+                  key="detail"
+                  onClick={() => navigate(`/detail/${item.id_recipe}`)}
+                />,
+                <FaRegBookmark key="saved" />,
+              ]}
+            >
+              <Flex align="center" justify="space-between">
+                <Meta title={item.title_recipe} />
+                <Text strong type="secondary" className="text">
+                  120 Liked
+                </Text>
+              </Flex>
+            </Card>
+          );
+        })}
       </div>
     </div>
   );

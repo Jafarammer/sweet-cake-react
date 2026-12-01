@@ -2,9 +2,8 @@ import * as Yup from "yup";
 
 export const addRecipeSchema = Yup.object().shape({
   title: Yup.string().required("Title is required field!"),
-
+  description: Yup.string().required("Description is required field!"),
   ingredients: Yup.string().required("Ingredients is required field!"),
-
   recipeCover: Yup.mixed()
     .nullable()
     .required("Cover is required!")
@@ -18,7 +17,6 @@ export const addRecipeSchema = Yup.object().shape({
 
       return ["image/jpeg", "image/png", "image/webp"].includes(file.type);
     }),
-
   recipeVideos: Yup.array()
     .min(1, "Minimum 1 video is required!")
     .max(3, "Maximum 3 videos!")

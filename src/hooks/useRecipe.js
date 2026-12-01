@@ -33,6 +33,7 @@ const useRecipe = () => {
     enableReinitialize: true,
     initialValues: {
       title: detailRecipe?.title_recipe ?? "",
+      description: detailRecipe?.description ?? "",
       ingredients: detailRecipe?.ingredients ?? "",
       recipeCover: detailRecipe?.photo ?? null,
       recipeVideos: detailRecipe?.videos ?? [null],
@@ -45,6 +46,7 @@ const useRecipe = () => {
         const formData = new FormData();
 
         formData.append("titleRecipe", values.title);
+        formData.append("description", values.description);
         formData.append("ingredients", values.ingredients);
 
         if (values.recipeCover instanceof File) {

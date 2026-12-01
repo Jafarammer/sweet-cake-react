@@ -117,6 +117,24 @@ const Recipe = () => {
             </Form.Item>
 
             <Form.Item
+              label="Description"
+              required={false}
+              validateStatus={
+                formik.touched.description && formik.errors.description
+                  ? "error"
+                  : ""
+              }
+              help={formik.touched.description && formik.errors.description}
+            >
+              <Input
+                name="description"
+                value={formik.values.description}
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
+              />
+            </Form.Item>
+
+            <Form.Item
               label="Ingredients"
               required={false}
               validateStatus={

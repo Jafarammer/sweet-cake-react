@@ -52,10 +52,7 @@ const MyReciped = ({ myRecipe, onAction }) => {
                 />,
               ]}
             >
-              <Meta
-                title={item.title_recipe}
-                description="Dessert · Easy · 45 minutes"
-              />
+              <Meta title={item.title_recipe} description={item?.description} />
             </Card>
           ))}
         </div>
