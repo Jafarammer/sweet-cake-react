@@ -45,6 +45,7 @@
   },
   "devDependencies": {
     "env-cmd": "^10.1.0",
-    "sass": "^1.108.2"
+    "sass": "^1.108.2",
+    "typescript": "^4.9.5"
   }
 }
